@@ -36,9 +36,8 @@ export function AuthPage() {
       if (last) {
         setSavedAccount(last);
       } else {
-        // Міграція зі старого ключа: звичайний логін перетворюємо на Mist ID.
         const previous = localStorage.getItem('relay.lastUsername');
-        if (previous && !previous.includes('@')) setSavedAccount(`${previous}@mist.id`);
+        if (previous && !previous.includes('@')) setSavedAccount(previous);
       }
     } catch { /* ignore */ }
   }, []);
@@ -101,10 +100,10 @@ export function AuthPage() {
     }
   }
 
-  const title = mode === 'login' ? 'Увійти з Mist ID' : 'Створіть Mist ID';
+  const title = mode === 'login' ? 'Увійти' : 'Створити акаунт';
   const subtitle = mode === 'login'
-    ? 'Ваш Mist ID — це адреса для входу та пошти в Vidist.'
-    : 'Реєстрація лише за поштою й паролем — без номера телефону. Або увійдіть через Google.';
+    ? 'Увійдіть за логіном, поштою або через Google.'
+    : 'Реєстрація за поштою й паролем. Або увійдіть через Google.';
   const errorBlock = error ? (
     <div role="alert" className="ios-glass rounded-2xl border border-rose-500/25 px-3.5 py-3 text-sm text-rose-600 dark:text-rose-300">{error}</div>
   ) : null;
@@ -144,7 +143,7 @@ export function AuthPage() {
 
         <section className="flex items-center justify-center p-5 sm:p-8 lg:p-12">
           <div className="w-full max-w-md rounded-[32px] border border-ios-separator/10 bg-ios-glass/80 p-6 shadow-soft backdrop-blur-2xl sm:p-8">
-            <div className="mb-6 flex items-center justify-between lg:hidden"><Logo /><span className="text-[11px] font-semibold text-ios-secondary">Mist ID</span></div>
+            <div className="mb-6 flex items-center justify-between lg:hidden"><Logo /></div>
             <div className="mb-7 text-center">
               <div className="mx-auto mb-4"><Mark size={56} className="rounded-[18px] shadow-glow" /></div>
               <h2 className="text-[28px] font-bold tracking-tight">{title}</h2>
@@ -179,12 +178,12 @@ export function AuthPage() {
 
               <form onSubmit={submit} className="space-y-4">
                 {mode === 'login' ? (
-                  <label className="block"><span className="field-label">Mist ID, логін або email</span><input className="text-input" autoComplete="username" required autoFocus value={form.identifier} onChange={(e) => update('identifier', e.target.value)} placeholder="username@mist.id" /></label>
+                  <label className="block"><span className="field-label">Логін або email</span><input className="text-input" autoComplete="username" required autoFocus value={form.identifier} onChange={(e) => update('identifier', e.target.value)} placeholder="ваш_логін" /></label>
                 ) : (
                   <>
                     <label className="block"><span className="field-label">Показуване ім'я</span><input className="text-input" autoComplete="name" required maxLength={60} value={form.displayName} onChange={(e) => update('displayName', e.target.value)} placeholder="Олена Коваль" /></label>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <label className="block"><span className="field-label">Ім'я користувача</span><input className="text-input" autoComplete="username" required minLength={3} pattern="[a-zA-Z0-9_]+" value={form.username} onChange={(e) => update('username', e.target.value)} placeholder="olena" /><span className="mt-1 block text-[11px] text-ios-secondary">Ваш Mist ID: <b className="text-ios-blue">{form.username || 'username'}@mist.id</b></span></label>
+                      <label className="block"><span className="field-label">Ім'я користувача</span><input className="text-input" autoComplete="username" required minLength={3} pattern="[a-zA-Z0-9_]+" value={form.username} onChange={(e) => update('username', e.target.value)} placeholder="olena" /></label>
                       <label className="block"><span className="field-label">Електронна пошта</span><input className="text-input" type="email" autoComplete="email" required value={form.email} onChange={(e) => update('email', e.target.value)} placeholder="olena@mail.com" /></label>
                     </div>
                     <label className="block"><span className="field-label">Номер телефону <span className="font-normal text-ios-secondary">(необов’язково)</span></span><input className="text-input" type="tel" autoComplete="tel" minLength={8} maxLength={30} value={form.phone} onChange={(e) => update('phone', e.target.value)} placeholder="+380 50 123 45 67" /><span className="mt-1 block text-[11px] text-ios-secondary">Потрібен лише для підтвердження входу кодом із SMS.</span></label>
@@ -194,7 +193,7 @@ export function AuthPage() {
                 {mode === 'register' && <label className="block"><span className="field-label">Підтвердіть пароль</span><span className="relative block"><input className="text-input pr-10" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={form.confirm} onChange={(e) => update('confirm', e.target.value)} placeholder="Повторіть пароль" />{form.confirm && form.confirm === form.password && <Check size={17} className="absolute right-3 top-3 text-emerald-500" />}</span></label>}
                 {errorBlock}
                 <button type="submit" className="primary-btn mt-2 w-full py-3" disabled={loading || googleLoading}>
-                  {loading ? <Spinner label={mode === 'login' ? 'Вхід…' : 'Створення акаунта…'} className="text-white" /> : <>{mode === 'login' ? 'Увійти до Vidist' : 'Створити Mist ID'}<ArrowRight size={17} /></>}
+                  {loading ? <Spinner label={mode === 'login' ? 'Вхід…' : 'Створення акаунта…'} className="text-white" /> : <>{mode === 'login' ? 'Увійти до Vidist' : 'Створити акаунт'}<ArrowRight size={17} /></>}
                 </button>
               </form>
 
@@ -212,7 +211,7 @@ export function AuthPage() {
               </svg>
               {googleLoading ? 'Підключаємо…' : mode === 'login' ? 'Увійти через Google' : 'Зареєструватися через Google'}
             </button>
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-ios-secondary"><Mail size={13} /> Пошта Mist ID доступна у профілі після входу.</p>
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-ios-secondary"><Mail size={13} /> Пошта акаунта доступна у профілі після входу.</p>
             <div className="mt-4 flex items-center justify-center gap-2 text-xs text-ios-secondary"><LockKeyhole size={13} /> Ваша сесія безпечно зберігається на цьому пристрої</div>
             <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs" aria-label="Сторінки проєкту">
               {INFO_LINKS.map((link) => (

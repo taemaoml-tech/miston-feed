@@ -46,7 +46,7 @@ const SECTION_TITLES: Record<Section, string> = {
   energy: 'Економія енергії',
   language: 'Мова',
   bots: 'Боти',
-  mistInbox: 'Пошта Mist ID',
+  mistInbox: 'Пошта акаунта',
 };
 
 const SECTION_I18N_KEYS: Record<Section, string> = {
@@ -301,12 +301,12 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
               <StarDisplayName name={user.displayName} cosmetics={user.cosmetics} verified={user.isVerified} />
             </p>
             <p className="mt-1 text-sm text-ios-secondary">
-              {user.mistId || `${user.username}@mist.id`}
+              {user.mistId || user.username}
             </p>
           </div>
 
           <div className="divide-y divide-ios-separator/10 overflow-hidden rounded-[22px] border border-ios-separator/10 bg-ios-bg/70">
-            <SettingsRow icon={<Mail size={19} />} color="bg-indigo-500" title={t('mistInbox', 'Пошта Mist ID')} subtitle={t('mistInboxSub', 'Системні повідомлення акаунту')} onClick={() => setSection('mistInbox')} />
+            <SettingsRow icon={<Mail size={19} />} color="bg-indigo-500" title={t('mistInbox', 'Пошта акаунта')} subtitle={t('mistInboxSub', 'Системні повідомлення акаунту')} onClick={() => setSection('mistInbox')} />
             <SettingsRow icon={<UserRound size={19} />} color="bg-sky-500" title={t('account', 'Акаунт')} subtitle={t('accountSub', 'Номер, ім\'я користувача, «Про себе»')} onClick={() => setSection('account')} />
             <SettingsRow icon={<Palette size={19} />} color="bg-pink-500" title={t('appearance', 'Кастомізація профілю')} subtitle={t('appearanceSub', 'Рамки, колір імені, значки — безкоштовно')} onClick={() => setSection('appearance')} />
             <SettingsRow icon={<MessageSquare size={19} />} color="bg-orange-500" title={t('chats', 'Налаштування чатів')} subtitle={t('chatsSub', 'Тема, анімації, вигляд повідомлень')} onClick={() => setSection('chats')} />
@@ -338,7 +338,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
           {section === 'account' && (
             <>
               <div className="mb-4">
-                <MistIdCard mistId={user.mistId || `${user.username}@mist.id`} displayName={user.displayName} avatarUrl={user.avatarUrl} />
+                <MistIdCard mistId={user.mistId || user.username} displayName={user.displayName} avatarUrl={user.avatarUrl} />
               </div>
               <form onSubmit={saveAccount}>
               <div
@@ -362,7 +362,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                 <label className="block"><span className="field-label">Показуване ім'я</span><input required maxLength={60} className="text-input" value={form.displayName} onChange={(e) => { setForm({ ...form, displayName: e.target.value }); setSaved(false); }} /></label>
                 <label className="block"><span className="field-label">Ім'я користувача</span><div className="relative"><span className="absolute left-3.5 top-2.5 text-sm text-slate-400">@</span><input required minLength={3} pattern="[a-zA-Z0-9_]+" className="text-input pl-8" value={form.username} onChange={(e) => { setForm({ ...form, username: e.target.value }); setSaved(false); }} /></div></label>
                 <label className="block"><span className="field-label">Про себе</span><textarea className="text-input min-h-24 resize-none" maxLength={240} value={form.bio} onChange={(e) => { setForm({ ...form, bio: e.target.value }); setSaved(false); }} placeholder="Трохи про себе…" /><span className="mt-1 block text-right text-xs text-slate-400">{form.bio.length}/240</span></label>
-                <div><span className="field-label">Mist ID</span><div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">{user.mistId || `${user.username}@mist.id`}</div></div>
+                <div><span className="field-label">Логін</span><div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">{user.mistId || user.username}</div></div>
                 <div><span className="field-label">Електронна пошта</span><div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">{user.email}</div></div>
                 <div>
                   <span className="field-label">Номер телефону</span>
