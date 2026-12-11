@@ -316,11 +316,9 @@ html.android.dark .ios-glass {
 }
 
 .ig-main { @apply flex h-full min-h-0 min-w-0 flex-1 flex-col; }
-.ig-dm-layer { @apply absolute inset-0 z-40 bg-ios-bg md:static md:z-auto; }
+/* Чат відкривається на весь екран на будь-якому пристрої, як в Instagram. */
+.ig-dm-layer { @apply fixed inset-0 z-50 min-h-0 bg-ios-bg; }
 .ig-dm-shell { @apply flex h-full min-h-0 overflow-hidden bg-ios-bg text-ios-label; }
-@media (min-width: 768px) {
-  .ig-dm-layer { @apply min-w-0 flex-1; }
-}
 
 .ig-header {
   @apply shrink-0 border-b border-ios-separator/10;

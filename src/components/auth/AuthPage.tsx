@@ -9,7 +9,6 @@ import { infoHref } from '../../router/infoRoute';
 import { errorMessage } from '../../utils/format';
 import { signInWithGoogle } from '../../utils/firebase';
 import { INFO_LINKS } from '../info/infoLinks';
-import { AppDownload } from '../common/AppDownload';
 import { Logo, Mark } from '../common/Logo';
 import { Spinner } from '../common/Spinner';
 
@@ -179,7 +178,7 @@ export function AuthPage() {
     }
   }
 
-  /** Google-акаунт підтверджується сервером і обмінюється на звичайну сесію Miston. */
+  /** Google-акаунт підтверджується сервером і обмінюється на звичайну сесію Vidist. */
   async function signInGoogle() {
     setError('');
     setGoogleLoading(true);
@@ -194,9 +193,9 @@ export function AuthPage() {
 
   const title = mode === 'qr' ? 'Увійти за QR-кодом' : mode === 'login' ? 'Увійти з Mist ID' : 'Створіть Mist ID';
   const subtitle = mode === 'qr'
-    ? 'Покажіть цей код на телефоні у Miston — вхід відбудеться без пароля.'
+    ? 'Покажіть цей код на телефоні у Vidist — вхід відбудеться без пароля.'
     : mode === 'login'
-      ? 'Ваш Mist ID — це адреса для входу та пошти в Miston.'
+      ? 'Ваш Mist ID — це адреса для входу та пошти в Vidist.'
       : 'Реєстрація лише за поштою й паролем — без номера телефону. Або увійдіть через Google.';
   const errorBlock = error ? (
     <div role="alert" className="ios-glass rounded-2xl border border-rose-500/25 px-3.5 py-3 text-sm text-rose-600 dark:text-rose-300">{error}</div>
@@ -214,15 +213,15 @@ export function AuthPage() {
           <Logo size={40} />
           <div className="max-w-lg">
             <div className="ios-glass mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-ios-blue">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#34C759]" /> Спілкування завжди в синхроні
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34C759]" /> Короткі відео, живі моменти
             </div>
-            <h1 className="text-5xl font-bold leading-[1.08] tracking-tight text-ios-label xl:text-6xl">Miston —<br /><span className="bg-gradient-to-r from-[#4A97FF] to-[#007AFF] bg-clip-text text-transparent">твій сучасний месенджер.</span></h1>
-            <p className="mt-6 max-w-md text-lg leading-8 text-ios-secondary">Продумані повідомлення для друзів, згуртованих команд і спільнот будь-якого розміру.</p>
+            <h1 className="text-5xl font-bold leading-[1.08] tracking-tight text-ios-label xl:text-6xl">Vidist —<br /><span className="bg-gradient-to-r from-[#4A97FF] to-[#007AFF] bg-clip-text text-transparent">короткі відео та чат.</span></h1>
+            <p className="mt-6 max-w-md text-lg leading-8 text-ios-secondary">Діліться відео до хвилини, фото й думками — і спілкуйтеся з друзями в чаті.</p>
             <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ios-label">
               <span className="flex items-center gap-2"><ShieldCheck size={18} className="text-ios-blue" /> Безпечні сесії</span>
-              <span className="flex items-center gap-2"><MessageCircle size={18} className="text-ios-blue" /> Миттєво в реальному часі</span>
-              <span className="flex items-center gap-2"><Video size={18} className="text-ios-blue" /> Дзвінки й демонстрація екрана</span>
-              <span className="flex items-center gap-2"><Users size={18} className="text-ios-blue" /> Групи та канали</span>
+              <span className="flex items-center gap-2"><MessageCircle size={18} className="text-ios-blue" /> Чат у реальному часі</span>
+              <span className="flex items-center gap-2"><Video size={18} className="text-ios-blue" /> Відео до 60 секунд</span>
+              <span className="flex items-center gap-2"><Users size={18} className="text-ios-blue" /> Стрічка спільноти</span>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {INFO_LINKS.map((link) => (
@@ -275,14 +274,14 @@ export function AuthPage() {
               <div className="space-y-4">
                 <div className="ios-glass flex items-start gap-3 rounded-[20px] border p-4 text-sm text-ios-secondary">
                   <QrCode size={20} className="mt-0.5 shrink-0 text-ios-blue" />
-                  <p>Відкрийте <b>Налаштування → Вхід через QR-код</b> у Miston на телефоні, де ви вже увійшли, і відскануйте цей код. Пароль і підтвердження не потрібні.</p>
+                  <p>Відкрийте <b>Налаштування → Вхід через QR-код</b> у Vidist на телефоні, де ви вже увійшли, і відскануйте цей код. Пароль і підтвердження не потрібні.</p>
                 </div>
 
                 <div className="flex flex-col items-center rounded-[24px] border border-ios-separator/10 bg-ios-bg/60 p-5">
                   {qrLoading && !qrSession ? (
                     <Spinner label="Створення коду…" className="py-10" />
                   ) : qrSession?.dataUrl ? (
-                    <img src={qrSession.dataUrl} alt="QR-код для входу в Miston" className="h-48 w-48 rounded-2xl bg-white p-2 shadow-sm" />
+                    <img src={qrSession.dataUrl} alt="QR-код для входу в Vidist" className="h-48 w-48 rounded-2xl bg-white p-2 shadow-sm" />
                   ) : (
                     <div className="flex h-48 w-48 items-center justify-center rounded-2xl bg-ios-fill/10 text-ios-secondary"><QrCode size={48} /></div>
                   )}
@@ -342,7 +341,7 @@ export function AuthPage() {
                 {mode === 'register' && <label className="block"><span className="field-label">Підтвердіть пароль</span><span className="relative block"><input className="text-input pr-10" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={form.confirm} onChange={(e) => update('confirm', e.target.value)} placeholder="Повторіть пароль" />{form.confirm && form.confirm === form.password && <Check size={17} className="absolute right-3 top-3 text-emerald-500" />}</span></label>}
                 {errorBlock}
                 <button type="submit" className="primary-btn mt-2 w-full py-3" disabled={loading}>
-                  {loading ? <Spinner label={mode === 'login' ? 'Вхід…' : 'Створення акаунта…'} className="text-white" /> : <>{mode === 'login' ? 'Увійти до Miston' : 'Створити Mist ID'}<ArrowRight size={17} /></>}
+                  {loading ? <Spinner label={mode === 'login' ? 'Вхід…' : 'Створення акаунта…'} className="text-white" /> : <>{mode === 'login' ? 'Увійти до Vidist' : 'Створити Mist ID'}<ArrowRight size={17} /></>}
                 </button>
               </form>
             )}
@@ -366,7 +365,6 @@ export function AuthPage() {
             )}
             <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-ios-secondary"><Mail size={13} /> Пошта Mist ID доступна у профілі після входу.</p>
             <div className="mt-4 flex items-center justify-center gap-2 text-xs text-ios-secondary"><LockKeyhole size={13} /> Ваша сесія безпечно зберігається на цьому пристрої</div>
-            <AppDownload />
             <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs" aria-label="Сторінки проєкту">
               {INFO_LINKS.map((link) => (
                 <a key={link.route} href={infoHref(link.route)} className="flex items-center gap-1.5 text-ios-secondary transition hover:text-ios-blue">

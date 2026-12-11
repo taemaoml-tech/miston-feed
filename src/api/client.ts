@@ -76,7 +76,7 @@ async function readJson<T>(response: Response): Promise<T> {
     return JSON.parse(text) as T;
   } catch {
     if (/Application loading|SERVICE WAKING UP|ALLOCATING COMPUTE/i.test(text)) {
-      throw new ApiError('Сервер Miston прокидається. Зачекайте хвилинку й спробуйте ще раз.', response.status);
+      throw new ApiError('Сервер Vidist прокидається. Зачекайте хвилинку й спробуйте ще раз.', response.status);
     }
     throw new ApiError('Сервер повернув некоректну відповідь. Спробуйте ще раз.', response.status);
   }
@@ -115,7 +115,7 @@ export async function request<T>(path: string, options: RequestOptions = {}, can
       if (cause instanceof ApiError) throw cause;
       // Статус-код без JSON — на GitHub Pages без VITE_API_URL це 405 від самого Pages.
       if (!API_IS_ABSOLUTE && (response.status === 404 || response.status === 405)) {
-        message = 'Сервер Miston ще не під\'єднано. Запит надходить на сторінку замість API.';
+        message = 'Сервер Vidist ще не під\'єднано. Запит надходить на сторінку замість API.';
       }
     }
     throw new ApiError(message, response.status, details);

@@ -144,7 +144,7 @@ export function UsersSection({ view, me, capabilities, onChanged }: UsersSection
             <button type="button" className="secondary-btn px-3 py-1.5 text-xs" onClick={() => setResetResult(null)}>Закрити</button>
           </div>
           <p className="mt-2 text-xs">
-            Доставка: {resetResult.delivery === 'miston' ? 'надіслано у чат бота Miston' : resetResult.delivery === 'email' ? 'надіслано email-ом' : 'не доставлено'}.
+            Доставка: {resetResult.delivery === 'miston' ? 'надіслано у чат бота Vidist' : resetResult.delivery === 'email' ? 'надіслано email-ом' : 'не доставлено'}.
           </p>
           {resetResult.deliveryError && <p className="mt-1 text-xs text-rose-600 dark:text-rose-300">{resetResult.deliveryError}</p>}
         </div>

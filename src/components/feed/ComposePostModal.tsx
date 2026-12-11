@@ -32,7 +32,7 @@ function nextId() {
   return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
 }
 
-/** Браузер сам визначає тривалість; понад 60 с сервер поставить у «Довгі». */
+/** Vidist приймає лише короткі відео: тривалість перевіряємо ще до публікації. */
 function probeVideo(url: string): Promise<number | null> {
   return new Promise((resolve) => {
     const probe = document.createElement('video');
@@ -146,6 +146,12 @@ export function ComposePostModal({ open, onClose, onCreated, initialCategory = '
     setAttachments((current) => [...current, ...accepted]);
     for (const item of accepted.filter((item) => item.type === 'video')) {
       const duration = await probeVideo(item.preview);
+      if (duration != null && duration > SHORT_VIDEO_MAX_SECONDS) {
+        revoke(item.preview);
+        setAttachments((current) => current.filter((entry) => entry.id !== item.id));
+        setError(`Відео довше ${SHORT_VIDEO_MAX_SECONDS} секунд не підтримується у Vidist.`);
+        continue;
+      }
       setAttachments((current) => current.map((entry) => entry.id === item.id ? { ...entry, duration, probing: false } : entry));
     }
   }
@@ -163,11 +169,15 @@ export function ComposePostModal({ open, onClose, onCreated, initialCategory = '
     ? { question: question.trim(), options: filledOptions }
     : null;
   const probing = attachments.some((item) => item.probing);
-  const canPublish = Boolean(text.trim() || attachments.length || poll) && !busy && !probing;
+  const hasLongVideo = attachments.some((item) => item.type === 'video' && item.duration != null && item.duration > SHORT_VIDEO_MAX_SECONDS);
+  const canPublish = Boolean(text.trim() || attachments.length || poll) && !busy && !probing && !hasLongVideo;
 
   async function publish(event: FormEvent) {
     event.preventDefault();
-    if (!canPublish) return;
+    if (!canPublish) {
+      if (hasLongVideo) setError(`Відео довше ${SHORT_VIDEO_MAX_SECONDS} секунд не підтримується у Vidist.`);
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -220,7 +230,7 @@ export function ComposePostModal({ open, onClose, onCreated, initialCategory = '
             <BarChart3 size={16} /> Опитування
           </button>
         </div>
-        <p className="mt-2 text-[11px] text-ios-secondary">До {MAX_MEDIA} медіа в одному пості · фото до 25 МБ · відео до 2 ГБ</p>
+        <p className="mt-2 text-[11px] text-ios-secondary">До {MAX_MEDIA} медіа в одному пості · фото до 25 МБ · відео до 60 секунд і 2 ГБ</p>
 
         {attachments.length > 0 && (
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">

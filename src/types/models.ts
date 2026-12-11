@@ -424,7 +424,7 @@ export interface AuthResponse {
   user: User;
 }
 
-/** Вхід підтверджується 8-значним кодом: у чаті Miston або SMS. */
+/** Вхід підтверджується 8-значним кодом: у чаті Vidist або SMS. */
 export type LoginResult = AuthResponse | LoginChallenge;
 
 export interface TwoFactorChallenge {

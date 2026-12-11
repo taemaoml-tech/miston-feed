@@ -33,12 +33,12 @@ messaging.onBackgroundMessage((payload) => {
     });
     return;
   }
-  const title = payload?.notification?.title || 'Miston';
+  const title = payload?.notification?.title || 'Vidist';
   const body = payload?.notification?.body || 'Нове повідомлення';
   self.registration.showNotification(title, {
     body,
     icon: base + 'icons/icon-192.png',
-    badge: base + 'icons/icon-72.png',
+    badge: base + 'icons/icon-192.png',
     tag: data.conversationId || undefined,
   });
 });

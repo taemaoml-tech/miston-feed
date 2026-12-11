@@ -86,7 +86,7 @@ export function QrLoginScanner() {
   const approve = useCallback(async (raw: string) => {
     const token = normalizeToken(raw);
     if (!/^[a-f0-9]{48}$/i.test(token)) {
-      setError('Це не код входу Miston. Відскануйте QR на сторінці входу іншого пристрою.');
+      setError('Це не код входу Vidist. Відскануйте QR на сторінці входу іншого пристрою.');
       return;
     }
     if (scanningRef.current) return;

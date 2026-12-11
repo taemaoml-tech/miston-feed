@@ -1,6 +1,6 @@
 import { Mark } from './Logo';
 
-export const SLOGAN = 'Miston — твій сучасний месенджер.';
+export const SLOGAN = 'Vidist — короткі відео та чат.';
 
 export function Splash({ label = SLOGAN, hint }: { label?: string; hint?: string }) {
   return (
@@ -8,7 +8,7 @@ export function Splash({ label = SLOGAN, hint }: { label?: string; hint?: string
       <span className="splash-halo pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-sky-400/40 to-blue-600/30 blur-3xl" />
       <Mark size={76} className="splash-mark relative rounded-[22px] shadow-glow" />
       <div className="splash-copy relative text-center">
-        <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Miston</p>
+        <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Vidist</p>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{label}</p>
       </div>
       <div className="relative h-1 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">

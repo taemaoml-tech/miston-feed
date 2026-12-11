@@ -121,7 +121,7 @@ export function UserProfileModal({ userId, onClose, onReport }: { userId: string
                 <p className="mt-0.5 font-semibold tabular-nums">{mutualFriends}</p>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-slate-400">У Miston з</p>
+                <p className="text-[11px] uppercase tracking-wider text-slate-400">У Vidist з</p>
                 <p className="mt-0.5 font-semibold">{formatDate(profile.createdAt)}</p>
               </div>
             </div>

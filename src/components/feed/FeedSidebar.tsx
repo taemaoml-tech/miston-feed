@@ -1,4 +1,4 @@
-import { BarChart3, Bookmark, Film, LayoutGrid, LogOut, MessageCircle, Moon, Plus, Sun, Users, Video } from 'lucide-react';
+import { BarChart3, Bookmark, Film, LayoutGrid, LogOut, MessageCircle, Moon, Plus, Sun, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -11,7 +11,6 @@ export const feedFilters: Array<{ value: FeedFilter; label: string; icon: Lucide
   { value: 'polls', label: 'Опитування', icon: BarChart3 },
   { value: 'subscriptions', label: 'Підписки', icon: Users },
   { value: 'shorts', label: 'Короткі', icon: Film },
-  { value: 'longs', label: 'Довгі', icon: Video },
   { value: 'saved', label: 'Збережене', icon: Bookmark },
 ];
 
@@ -27,7 +26,7 @@ export function FeedSidebar({ filter, onFilter, onCompose, onChat, chatOpen }: {
 
   return (
     <aside className="ig-sidebar" aria-label="Головна навігація стрічки">
-      <div className="ig-sidebar-brand"><Logo size={34} /><span className="text-base font-bold tracking-tight">Miston</span></div>
+      <div className="ig-sidebar-brand"><Logo size={34} /><span className="text-base font-bold tracking-tight">Vidist</span></div>
 
       <button type="button" className="primary-btn ig-sidebar-compose" onClick={onCompose}><Plus size={18} /> Новий пост</button>
 

@@ -1,4 +1,4 @@
-import { ArrowLeft, Bell, Bookmark, Check, Eraser, Flag, Folder, LayoutGrid, LoaderCircle, LogOut, Menu, MessageSquarePlus, MoreVertical, Search, Trash2, Users, X } from 'lucide-react';
+import { ArrowLeft, Bell, Bookmark, Check, Eraser, Flag, Folder, LoaderCircle, LogOut, Menu, MessageSquarePlus, MoreVertical, Search, Trash2, Users, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -18,8 +18,6 @@ import { SystemInboxPanel } from '../moderation/SystemInboxPanel';
 import { StarDisplayName } from '../star/StarDisplayName';
 
 const kindLabels: Record<string, string> = { image: 'Фото', video: 'Відео', video_note: 'Відеокружечок', document: 'Документ', voice: 'Голосове повідомлення', sticker: 'Стікер' };
-
-const FEED_URL = 'https://taemaoml-tech.github.io/miston-feed/';
 
 const MENU_WIDTH = 224;
 const MENU_HEIGHT = 208;
@@ -112,11 +110,6 @@ export function ConversationSidebar({ onNewChat, onProfile, onOpenMenu, onOpenUs
           )}
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
-          {!compact && (
-            <a href={FEED_URL} target="_blank" rel="noreferrer" className="icon-btn relative" aria-label="Стрічка (окремий сайт)" title="Стрічка">
-              <LayoutGrid size={20} />
-            </a>
-          )}
           <button type="button" className={`icon-btn relative ${tab === 'friends' ? 'bg-ios-blue/10 text-ios-blue' : ''}`} onClick={() => setTab((current) => current === 'friends' ? 'chats' : 'friends')} aria-label="Друзі" aria-pressed={tab === 'friends'}>
             <Users size={20} />
             {incomingCount > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ios-blue px-1 text-[9px] font-bold text-white">{incomingCount > 9 ? '9+' : incomingCount}</span>}

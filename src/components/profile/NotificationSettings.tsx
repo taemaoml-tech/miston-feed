@@ -60,7 +60,7 @@ export function NotificationSettings() {
           return;
         }
         if (status.tokens === 0) {
-          setResult(`${local} Але цей пристрій ще не зареєстрований для пушів — перезавантажте Miston і дозвольте сповіщення.`);
+          setResult(`${local} Але цей пристрій ще не зареєстрований для пушів — перезавантажте Vidist і дозвольте сповіщення.`);
           return;
         }
         const sent = await api.push.test();
@@ -81,7 +81,7 @@ export function NotificationSettings() {
       const nativeToken = await getNativeFcmToken();
       const token = nativeToken ?? (await getFcmToken());
       if (!token) {
-        setResult('Не вдалося отримати дозвіл на сповіщення. Перевірте налаштування browser/Android для Miston.');
+        setResult('Не вдалося отримати дозвіл на сповіщення. Перевірте налаштування browser/Android для Vidist.');
         return;
       }
       await api.push.register(token, nativeToken ? 'android' : 'web');
@@ -135,7 +135,7 @@ export function NotificationSettings() {
       </div>
       <p className="mt-2.5 text-xs text-slate-400">
         Нові повідомлення надходять через Firebase навіть коли вкладку закрито або застосунок у фоні.
-        На Android системні налаштування можуть обмежувати фонову роботу: Додатки → Miston → Батарея → «Без обмежень».
+        На Android системні налаштування можуть обмежувати фонову роботу: Додатки → Vidist → Батарея → «Без обмежень».
       </p>
 
       <div className="mt-5 border-t pt-4">

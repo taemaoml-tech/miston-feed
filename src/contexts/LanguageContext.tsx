@@ -45,7 +45,7 @@ const MESSAGES: Partial<Record<LanguageCode, Record<string, string>>> = {
     energyHint: 'Animations and blur stay off until you turn this mode off.',
     energyEffect1: 'No transition animations', energyEffect2: 'No glass blur', energyEffect3: 'Less screen work',
     languageIntro: 'Choose the interface language. Untranslated messages remain Ukrainian.',
-    interfaceLanguage: 'Miston interface language', enabled: 'On', disabled: 'Off',
+    interfaceLanguage: 'Vidist interface language', enabled: 'On', disabled: 'Off',
   },
   pl: {
     settings: 'Ustawienia', account: 'Konto', accountSub: 'Profil, Mist ID i bezpieczeństwo',
@@ -74,7 +74,7 @@ const MESSAGES: Partial<Record<LanguageCode, Record<string, string>>> = {
     energyHint: 'Animacje i rozmycie pozostaną wyłączone do czasu wyłączenia tego trybu.',
     energyEffect1: 'Brak animacji przejść', energyEffect2: 'Brak rozmycia szkła', energyEffect3: 'Mniej pracy ekranu',
     languageIntro: 'Wybierz język interfejsu. Nieprzetłumaczone wiadomości pozostają ukraińskie.',
-    interfaceLanguage: 'Język interfejsu Miston', enabled: 'Włączone', disabled: 'Wyłączone',
+    interfaceLanguage: 'Język interfejsu Vidist', enabled: 'Włączone', disabled: 'Wyłączone',
   },
   de: {
     settings: 'Einstellungen', account: 'Konto', accountSub: 'Profil, Mist ID & Sicherheit',
@@ -103,7 +103,7 @@ const MESSAGES: Partial<Record<LanguageCode, Record<string, string>>> = {
     energyHint: 'Animationen und Weichzeichnung bleiben aus, bis du diesen Modus deaktivierst.',
     energyEffect1: 'Keine Übergangsanimationen', energyEffect2: 'Kein Glas-Weichzeichnen', energyEffect3: 'Weniger Bildschirmarbeit',
     languageIntro: 'Wähle die Sprache der Oberfläche. Nicht übersetzte Meldungen bleiben Ukrainisch.',
-    interfaceLanguage: 'Miston-Oberflächensprache', enabled: 'An', disabled: 'Aus',
+    interfaceLanguage: 'Vidist-Oberflächensprache', enabled: 'An', disabled: 'Aus',
   },
   es: {
     settings: 'Ajustes', account: 'Cuenta', accountSub: 'Perfil, Mist ID y seguridad',
@@ -132,7 +132,7 @@ const MESSAGES: Partial<Record<LanguageCode, Record<string, string>>> = {
     energyHint: 'Las animaciones y el desenfoque siguen desactivados hasta que desactives este modo.',
     energyEffect1: 'Sin animaciones de transición', energyEffect2: 'Sin desenfoque de cristal', energyEffect3: 'Menos trabajo de pantalla',
     languageIntro: 'Elige el idioma de la interfaz. Los mensajes sin traducir siguen en ucraniano.',
-    interfaceLanguage: 'Idioma de la interfaz de Miston', enabled: 'Activado', disabled: 'Desactivado',
+    interfaceLanguage: 'Idioma de la interfaz de Vidist', enabled: 'Activado', disabled: 'Desactivado',
   },
 };
 

@@ -219,7 +219,7 @@ export function MessengerProvider({ children }: { children: ReactNode }) {
         notify('Нова розмова', payload.conversation.title, payload.conversation.id);
         return;
       }
-      notify(payload.title || 'Сповіщення Miston', payload.body || payload.conversationId);
+      notify(payload.title || 'Сповіщення Vidist', payload.body || payload.conversationId);
     };
     const onPresence = (event: PresenceEvent) => {
       const online = event.online ?? event.isOnline ?? false;
@@ -311,7 +311,7 @@ export function MessengerProvider({ children }: { children: ReactNode }) {
 
   const unreadTotal = conversations.filter((conversation) => conversation.kind !== 'channel').reduce((total, conversation) => total + conversation.unreadCount, 0) + servers.reduce((total, server) => total + server.channels.reduce((sum, channel) => sum + (channel.unreadCount || 0), 0), 0);
   useEffect(() => {
-    document.title = unreadTotal ? `(${unreadTotal}) Miston` : 'Miston';
+    document.title = unreadTotal ? `(${unreadTotal}) Vidist` : 'Vidist';
   }, [unreadTotal]);
 
   function markReadLocal(conversationId: string) {

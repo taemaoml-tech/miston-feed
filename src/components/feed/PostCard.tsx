@@ -11,7 +11,6 @@ const categoryLabels: Record<FeedPost['category'], string> = {
   polls: 'Опитування',
   subscriptions: 'Підписки',
   shorts: 'Коротке відео',
-  longs: 'Довге відео',
 };
 
 const reactions = ['❤️', '🔥', '👏', '😂', '💡', '✨'];

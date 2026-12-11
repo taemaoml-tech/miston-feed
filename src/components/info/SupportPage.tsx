@@ -61,7 +61,7 @@ export function SupportPage({ variant }: { variant: 'public' | 'overlay' }) {
     <InfoShell route="support" variant={variant}>
       <InfoHeading
         eyebrow="Підтримка"
-        title="Допомога по Miston"
+        title="Допомога по Vidist"
         lead="Нижче — типові ситуації та рішення. Якщо потрібна саме ваша історія, напишіть адміністрації: звернення бачать модератори та власник і відповідають на вказану пошту."
       />
 
@@ -133,7 +133,7 @@ export function SupportPage({ variant }: { variant: 'public' | 'overlay' }) {
           </a>
           <a href="#/" className="rounded-2xl border border-slate-200 p-4 transition hover:border-accent-300 dark:border-slate-800">
             <MessagesSquare size={20} className="text-accent-600 dark:text-accent-400" />
-            <p className="mt-2 text-sm font-semibold">{user ? 'Повернутися до чатів' : 'Увійти в Miston'}</p>
+            <p className="mt-2 text-sm font-semibold">{user ? 'Повернутися до чатів' : 'Увійти в Vidist'}</p>
             <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{user ? 'Скаргу можна подати просто з розмови.' : 'Створіть акаунт і почніть розмову.'}</p>
           </a>
         </div>

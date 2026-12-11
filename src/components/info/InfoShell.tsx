@@ -10,7 +10,7 @@ import { Mark } from '../common/Logo';
 import { SLOGAN } from '../common/Splash';
 
 export const INFO_TITLES: Record<InfoRoute, string> = {
-  about: 'Про Miston',
+  about: 'Про Vidist',
   rules: 'Правила',
   privacy: 'Політика конфіденційності',
   support: 'Підтримка',
@@ -37,10 +37,10 @@ export function InfoShell({ route, variant, children }: InfoShellProps) {
 
   useEffect(() => {
     setMenuOpen(false);
-    document.title = `${INFO_TITLES[route]} · Miston`;
+    document.title = `${INFO_TITLES[route]} · Vidist`;
     document.getElementById('info-scroll')?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
-    return () => { document.title = 'Miston'; };
+    return () => { document.title = 'Vidist'; };
   }, [route]);
 
   useEffect(() => {
@@ -58,9 +58,9 @@ export function InfoShell({ route, variant, children }: InfoShellProps) {
     <div id="info-scroll" className={`${variant === 'overlay' ? 'overlay-safe fixed inset-0 z-[60]' : 'min-h-full'} overflow-y-auto bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100`}>
       <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/80">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-          <button type="button" onClick={() => openInfo('about')} className="flex items-center gap-2.5 rounded-xl" aria-label="Miston — на головну сторінку">
+          <button type="button" onClick={() => openInfo('about')} className="flex items-center gap-2.5 rounded-xl" aria-label="Vidist — на головну сторінку">
             <Mark size={32} className="rounded-[10px] shadow-glow" />
-            <span className="hidden text-lg font-bold tracking-tight sm:block">Miston</span>
+            <span className="hidden text-lg font-bold tracking-tight sm:block">Vidist</span>
           </button>
 
           <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Розділи сайту">
@@ -104,7 +104,7 @@ export function InfoShell({ route, variant, children }: InfoShellProps) {
       <footer className="mt-6 border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2.5"><Mark size={30} className="rounded-[9px]" /><span className="text-lg font-bold">Miston</span></div>
+            <div className="flex items-center gap-2.5"><Mark size={30} className="rounded-[9px]" /><span className="text-lg font-bold">Vidist</span></div>
             <p className="mt-3 max-w-xs text-sm text-slate-500 dark:text-slate-400">{SLOGAN}</p>
           </div>
           <div>
@@ -120,7 +120,7 @@ export function InfoShell({ route, variant, children }: InfoShellProps) {
             </ul>
           </div>
         </div>
-        <p className="mx-auto mt-8 max-w-6xl px-4 text-xs text-slate-400 sm:px-6">© {new Date().getFullYear()} Miston. Створено для єднання.</p>
+        <p className="mx-auto mt-8 max-w-6xl px-4 text-xs text-slate-400 sm:px-6">© {new Date().getFullYear()} Vidist. Створено для єднання.</p>
       </footer>
     </div>
   );

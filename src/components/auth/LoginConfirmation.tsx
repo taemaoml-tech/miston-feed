@@ -67,7 +67,7 @@ export function LoginConfirmation() {
     try {
       await resendLogin();
       setCooldown(60);
-      setNotice(viaMiston ? 'Новий код надіслано в чат Miston.' : 'Новий код надіслано в SMS.');
+      setNotice(viaMiston ? 'Новий код надіслано в чат Vidist.' : 'Новий код надіслано в SMS.');
     } catch (cause) {
       setError(errorMessage(cause));
       setCooldown(retryAfterSeconds(cause));
@@ -115,7 +115,7 @@ export function LoginConfirmation() {
         <h2 className="text-2xl font-bold tracking-tight">Підтвердіть вхід</h2>
         <p className="mt-2 text-sm leading-6 text-ios-secondary">
           {viaMiston
-            ? 'Ми надіслали 8-значний код у Miston — у чат із ботом Miston. Відкрийте застосунок на іншому пристрої, щоб побачити його.'
+            ? 'Ми надіслали 8-значний код у Vidist — у чат із ботом Vidist. Відкрийте застосунок на іншому пристрої, щоб побачити його.'
             : viaEmail
               ? `Ми надіслали 8-значний код на email ${pendingLogin.emailHint ?? ''}.`
               : `Ми надіслали 8-значний код SMS на номер ${pendingLogin.emailHint ?? 'телефону'}.`}
@@ -124,7 +124,7 @@ export function LoginConfirmation() {
         {pendingLogin.deliveryError && (
           <div role="status" className="mt-4 ios-glass rounded-2xl border border-amber-500/25 px-3.5 py-3 text-sm text-amber-700 dark:text-amber-300">
             {pendingLogin.deliveryError}
-            {viaMiston ? ' Код також є в чаті Miston.' : ''}
+            {viaMiston ? ' Код також є в чаті Vidist.' : ''}
           </div>
         )}
 
@@ -202,7 +202,7 @@ export function LoginConfirmation() {
               disabled={loading || cooldown > 0}
               className="font-semibold text-ios-blue transition hover:text-accent-500 disabled:text-ios-secondary"
             >
-              Немає доступу до Miston? Надіслати код на email
+              Немає доступу до Vidist? Надіслати код на email
             </button>
           )}
           {!pendingTwoFactor && (

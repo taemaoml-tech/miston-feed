@@ -161,12 +161,10 @@ export function FeedPanel() {
   const emptyTitle = filter === 'saved' ? 'Ще нічого не збережено' : 'Поки що тихо';
   const emptyText = filter === 'saved'
     ? 'Натисніть закладку на будь-якому пості — він з’явиться тут. Збережене бачите тільки ви.'
-    : filter === 'longs'
-      ? 'Довші за хвилину відео з’являться тільки тут. У загальній стрічці — короткі.'
-      : 'Тут з’являться пости спільноти. Можете почати першим — додайте думку, фото чи відео.';
+    : 'Тут з’являться пости спільноти. Можете почати першим — додайте думку, фото чи коротке відео.';
 
   return (
-    <div className="ig-shell" aria-label="Стрічка Miston">
+    <div className="ig-shell" aria-label="Vidist — стрічка та чат">
       <FeedSidebar
         filter={filter}
         onFilter={selectFilter}
@@ -181,8 +179,8 @@ export function FeedPanel() {
             <div className="flex min-w-0 items-center gap-2.5">
               <Logo compact size={32} />
               <div className="min-w-0">
-                <h1 className="text-lg font-bold tracking-tight sm:text-xl">Стрічка</h1>
-                <p className="hidden text-xs text-ios-secondary sm:block">Думки, фото й настрій спільноти</p>
+                <h1 className="text-lg font-bold tracking-tight sm:text-xl">Vidist</h1>
+                <p className="hidden text-xs text-ios-secondary sm:block">Короткі відео, фото й чат</p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">

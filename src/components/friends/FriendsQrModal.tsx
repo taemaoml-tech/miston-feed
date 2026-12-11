@@ -325,7 +325,7 @@ export function FriendsQrModal({ open, onClose, onOpenUser }: FriendsQrModalProp
 
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-white/75">Mist ID · Miston</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-white/75">Mist ID · Vidist</p>
                   <div className="mt-3 flex items-center gap-3">
                     <Avatar name={user?.displayName ?? 'Користувач'} src={user?.avatarUrl} size="lg" cosmetics={user?.cosmetics} />
                     <div className="min-w-0">

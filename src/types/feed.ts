@@ -1,7 +1,7 @@
 import type { StarCosmetics } from './models';
 
-/** Довгі відео живуть окремо: у загальній стрічці їх немає. */
-export type FeedCategory = 'general' | 'polls' | 'subscriptions' | 'shorts' | 'longs';
+/** Vidist показує лише короткі відео до 60 секунд. */
+export type FeedCategory = 'general' | 'polls' | 'subscriptions' | 'shorts';
 export type FeedFilter = 'all' | FeedCategory | 'saved';
 
 export interface FeedAuthor {
@@ -49,7 +49,7 @@ export interface FeedPost {
   media: FeedMedia[];
   imageUrl: string | null;
   videoUrl: string | null;
-  /** Тривалість у секундах; понад 60 — категорія «longs». */
+  /** Тривалість у секундах; Vidist приймає лише до 60. */
   videoDuration: number | null;
   poll: FeedPoll | null;
   reactions: FeedReaction[];
@@ -98,7 +98,7 @@ export interface FeedDraft {
   image?: File | null;
   imageUrl?: string;
   video?: File | null;
-  /** Секунди. Якщо відомо > 60, сервер поставить пост у «Довгі». */
+  /** Секунди. Пости з відео довше 60 с Vidist не приймає. */
   videoDuration?: number | null;
   videoUrl?: string;
   poll?: { question: string; options: string[] } | null;

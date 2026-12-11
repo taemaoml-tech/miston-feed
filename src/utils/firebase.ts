@@ -93,7 +93,7 @@ export async function getNativeFcmToken(): Promise<string | null> {
   }
 }
 
-/** Google-вхід: повертає ID-токен, який сервер обмінює на сесію Miston. */
+/** Google-вхід: повертає ID-токен, який сервер обмінює на сесію Vidist. */
 export async function signInWithGoogle(): Promise<string> {
   if (!config.apiKey || !config.authDomain || !config.projectId || !config.appId) {
     throw new Error('Google-вхід ще не налаштовано для цього сайту.');

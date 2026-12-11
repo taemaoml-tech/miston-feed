@@ -199,7 +199,7 @@ export async function diagnoseNotifications(): Promise<NotificationReport> {
   if (!permissions) return { surface: 'app', ready: false, message: `Не вдалося дізнатися стан дозволу.${androidSettingsHint()}` };
   permissionState = String(permissions.display ?? 'unknown');
   if (permissionState !== 'granted') {
-    return { surface: 'app', ready: false, message: `Android не дав дозвіл на сповіщення: Налаштування → Додатки → Miston → Сповіщення → Увімкнути.${androidSettingsHint()}` };
+    return { surface: 'app', ready: false, message: `Android не дав дозвіл на сповіщення: Налаштування → Додатки → Vidist → Сповіщення → Увімкнути.${androidSettingsHint()}` };
   }
   return { surface: 'app', ready: true, message: `Застосунок готовий надсилати сповіщення.${androidSettingsHint()}` };
 }
@@ -211,22 +211,22 @@ export async function sendTestNotification(): Promise<string> {
     if (Notification.permission === 'denied') return 'Браузер заблокував сповіщення для цього сайту.';
     if (Notification.permission !== 'granted') await Notification.requestPermission().catch(() => undefined);
     if (Notification.permission !== 'granted') return 'Дозвіл не надано — браузер питає його при першому натисканні на сторінку.';
-    new Notification('Miston · тест', { body: 'Якщо ви це бачите, сповіщення працюють.', icon: publicAsset('favicon.svg') });
+    new Notification('Vidist · тест', { body: 'Якщо ви це бачите, сповіщення працюють.', icon: publicAsset('favicon.svg') });
     return 'Тестове сповіщення надіслано.';
   }
 
   const bridge = await prepareNotifications();
-  if (!bridge) return 'Застосунок не отримав доступ до системних сповіщень — установіть APK останньої версії й перезавантажте Miston.';
+  if (!bridge) return 'Застосунок не отримав доступ до системних сповіщень — установіть APK останньої версії й перезавантажте Vidist.';
   try {
     await bridge('requestPermissions');
     await bridge('schedule', {
-      notifications: [{ id: nextId('test'), title: 'Miston · тест', body: 'Якщо ви це бачите, сповіщення працюють.', channelId: CHANNELS.messages.id }],
+      notifications: [{ id: nextId('test'), title: 'Vidist · тест', body: 'Якщо ви це бачите, сповіщення працюють.', channelId: CHANNELS.messages.id }],
     });
     return 'Тестове сповіщення надіслано — перевірте панель сповіщень.';
   } catch (cause) {
     const text = cause instanceof Error ? cause.message : String(cause);
     if (text.includes('not enabled')) {
-      return 'Android вимкнув сповіщення для Miston: Налаштування → Додатки → Miston → Сповіщення → Увімкнути.';
+      return 'Android вимкнув сповіщення для Vidist: Налаштування → Додатки → Vidist → Сповіщення → Увімкнути.';
     }
     return `Не вдалося показати сповіщення: ${text}`;
   }

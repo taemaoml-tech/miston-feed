@@ -331,7 +331,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
             >
               <LogOut size={17} /> Вийти з акаунта
             </button>
-            <span className="text-xs text-ios-secondary">Miston 1.0.0</span>
+            <span className="text-xs text-ios-secondary">Vidist 1.0.0</span>
           </div>
         </>
       ) : (
@@ -417,7 +417,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                 ) : (
                   <>
                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                      Додайте номер, щоб отримувати коди входу та SMS-сповіщення, коли Miston закритий.
+                      Додайте номер, щоб отримувати коди входу та SMS-сповіщення, коли Vidist закритий.
                     </p>
                     <button
                       type="button"
@@ -432,7 +432,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
               <div className="rounded-2xl border p-4 dark:border-slate-800">
                 <p className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck size={16} /> Підтвердження входу</p>
                 <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  Після введення пароля Miston надсилає 8-значний код у чат із ботом <span className="font-semibold">Miston</span>.
+                  Після введення пароля Vidist надсилає 8-значний код у чат із ботом <span className="font-semibold">Vidist</span>.
                   Якщо доступу до застосунку немає, код приходить SMS на підтверджений номер.
                 </p>
               </div>
@@ -518,7 +518,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                   type="button"
                   className="secondary-btn mt-3"
                   onClick={() => {
-                    if (!window.confirm('Очистити локальний кеш і перезавантажити Miston?')) return;
+                    if (!window.confirm('Очистити локальний кеш і перезавантажити Vidist?')) return;
                     for (const key of Object.keys(localStorage)) {
                       if (key.startsWith('miston.') && key !== 'miston.energySaver' && key !== 'miston.activeFolder') localStorage.removeItem(key);
                     }
@@ -529,7 +529,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                 </button>
               </div>
               <p className="rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-                Фото, відео та файли зберігаються на сервері Miston. Локально лишаються лише налаштування та кеш перегляду.
+                Фото, відео та файли зберігаються на сервері Vidist. Локально лишаються лише налаштування та кеш перегляду.
               </p>
             </div>
           )}
@@ -744,7 +744,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                   <button type="button" key={item.code} onClick={() => setLanguage(item.code)} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-ios-fill/10" aria-pressed={language === item.code}>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-ios-label">{item.label}</span>
-                      <span className="mt-0.5 block text-xs text-ios-secondary">{t('interfaceLanguage', 'Мова інтерфейсу Miston')}</span>
+                      <span className="mt-0.5 block text-xs text-ios-secondary">{t('interfaceLanguage', 'Мова інтерфейсу Vidist')}</span>
                     </span>
                     {language === item.code && <CheckCircle2 size={20} className="shrink-0 text-emerald-500" />}
                   </button>
@@ -754,8 +754,8 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
           )}
 
           {section === 'account' && (
-            <nav className="mt-6 border-t pt-5" aria-label="Сторінки Miston">
-              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-slate-400">Сторінки Miston</p>
+            <nav className="mt-6 border-t pt-5" aria-label="Сторінки Vidist">
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-slate-400">Сторінки Vidist</p>
               <div className="flex flex-wrap gap-2">
                 {INFO_LINKS.map((link) => (
                   <a key={link.route} href={infoHref(link.route)} className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-accent-300 hover:text-accent-700 dark:text-slate-300 dark:hover:text-accent-300">

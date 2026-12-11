@@ -17,7 +17,7 @@ const FEATURES: { icon: LucideIcon; title: string; text: string }[] = [
 ];
 
 const PRINCIPLES: string[] = [
-  'Miston будується як відкритий простір для спілкування: без прихованих механік і темних патернів.',
+  'Vidist будується як відкритий простір для спілкування: без прихованих механік і темних патернів.',
   'Усі дії адміністрації записуються у журнал, який бачить власник проєкту, а рішення можна оскаржити.',
   'Користувач керує своїми даними: історію чату можна очистити для себе або для всіх учасників.',
   'Розробка рухается по фазах, і кожна нова можливість проходить перевірку перед публічним запуском.',
@@ -44,7 +44,7 @@ export function AboutPage({ variant }: { variant: 'public' | 'overlay' }) {
         </div>
       </div>
 
-      <InfoSection title="Що вміє Miston" delay={60}>
+      <InfoSection title="Що вміє Vidist" delay={60}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {FEATURES.map((feature) => (
             <article key={feature.title} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-accent-300 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-accent-500/50">

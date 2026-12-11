@@ -40,7 +40,7 @@ function DmLayout({ onBack }: { onBack: () => void }) {
   const openChatAction = (conversation: Conversation, action: ConversationAction) => setChatAction({ conversation, action });
 
   return (
-    <div className="ig-dm-shell" aria-label="Повідомлення Miston">
+    <div className="ig-dm-shell" aria-label="Повідомлення Vidist">
       <div className={`${mobileChatOpen ? 'hidden md:flex' : 'flex'} min-w-0 flex-1 md:flex-none md:w-[340px]`}>
         <ConversationSidebar
           compact
@@ -72,7 +72,7 @@ function DmLayout({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** Instagram-подібні DM всередині окремого сайту стрічки, на API й сокеті Miston. */
+/** Instagram-подібні DM всередині окремого сайту стрічки, на API й сокеті Vidist. */
 export function FeedDmView({ onBack }: { onBack: () => void }) {
   return (
     <StarProvider>
