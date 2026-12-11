@@ -7,7 +7,7 @@ import { SESSION_NOTICE_KEY, useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { infoHref } from '../../router/infoRoute';
 import { errorMessage } from '../../utils/format';
-import { signInWithGoogle } from '../../utils/firebase';
+import { consumeGoogleRedirect, signInWithGoogle } from '../../utils/firebase';
 import { INFO_LINKS } from '../info/infoLinks';
 import { Logo, Mark } from '../common/Logo';
 import { Spinner } from '../common/Spinner';
@@ -56,6 +56,24 @@ export function AuthPage() {
       }
     } catch { /* ignore */ }
   }, []);
+
+  // Завершення входу через Google після redirect (fallback для мобільних браузерів).
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const token = await consumeGoogleRedirect();
+        if (!token || !active) return;
+        setGoogleLoading(true);
+        applySession(await api.auth.google(token));
+      } catch (cause) {
+        if (active) setError(errorMessage(cause));
+      } finally {
+        if (active) setGoogleLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [applySession]);
 
   const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
   const switchMode = (next: AuthMode) => {
