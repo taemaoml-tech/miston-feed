@@ -8,7 +8,6 @@ import { useAndroidBack } from '../../utils/androidBack';
 import { errorMessage } from '../../utils/format';
 import { EmptyState } from '../common/EmptyState';
 import { Spinner } from '../common/Spinner';
-import { Logo } from '../common/Logo';
 import { CommentsModal } from './CommentsModal';
 import { ComposePostModal } from './ComposePostModal';
 import { FeedDmView } from './FeedDmView';
@@ -175,10 +174,7 @@ export function FeedPanel() {
 
       <div className={`ig-main ${chatOpen ? 'hidden md:flex' : 'flex'}`}>
         <header className="ig-header">
-          <div className="ig-header-inner">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <Logo compact size={32} />
-            </div>
+          <div className="ig-header-inner justify-end">
             <div className="flex shrink-0 items-center gap-1">
               <button type="button" className="ig-action md:hidden" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Світла тема' : 'Темна тема'} title={theme === 'dark' ? 'Світла тема' : 'Темна тема'}>
                 {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
