@@ -178,10 +178,6 @@ export function FeedPanel() {
           <div className="ig-header-inner">
             <div className="flex min-w-0 items-center gap-2.5">
               <Logo compact size={32} />
-              <div className="min-w-0">
-                <h1 className="text-lg font-bold tracking-tight sm:text-xl">Vidist</h1>
-                <p className="hidden text-xs text-ios-secondary sm:block">Короткі відео, фото й чат</p>
-              </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <button type="button" className="ig-action md:hidden" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Світла тема' : 'Темна тема'} title={theme === 'dark' ? 'Світла тема' : 'Темна тема'}>

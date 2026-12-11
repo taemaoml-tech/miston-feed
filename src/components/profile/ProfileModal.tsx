@@ -1,7 +1,7 @@
 import {
   BatteryCharging, BellRing, Bot, Camera, Check, CheckCircle2, ChevronLeft, ChevronRight, Copy, Database,
   Folder, Languages, LockKeyhole, LogOut, Mail, MessageSquare, MonitorSmartphone, Palette, Pencil, Plus,
-  QrCode, ShieldCheck, Smartphone, Trash2, UserRound,
+  ShieldCheck, Smartphone, Trash2, UserRound,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
@@ -25,12 +25,12 @@ import { NotificationSettings } from './NotificationSettings';
 import { ProfileCustomization } from './ProfileCustomization';
 import { MistIdCard } from './MistIdCard';
 import { MistIdInbox } from './MistIdInbox';
-import { QrLoginScanner } from './QrLoginScanner';
+
 import { StarDisplayName } from '../star/StarDisplayName';
 
 type Section =
   | 'root' | 'account' | 'appearance' | 'chats' | 'privacy' | 'encryption' | 'notifications'
-  | 'data' | 'folders' | 'devices' | 'energy' | 'language' | 'bots' | 'mistInbox' | 'qrLogin';
+  | 'data' | 'folders' | 'devices' | 'energy' | 'language' | 'bots' | 'mistInbox';
 
 const SECTION_TITLES: Record<Section, string> = {
   root: 'Налаштування',
@@ -47,14 +47,13 @@ const SECTION_TITLES: Record<Section, string> = {
   language: 'Мова',
   bots: 'Боти',
   mistInbox: 'Пошта Mist ID',
-  qrLogin: 'Вхід через QR код',
 };
 
 const SECTION_I18N_KEYS: Record<Section, string> = {
   root: 'settings', account: 'account', appearance: 'appearance', chats: 'chats',
   privacy: 'privacy', encryption: 'encryption', notifications: 'notifications', data: 'data', folders: 'folders',
   devices: 'devices', energy: 'energy', language: 'language', bots: 'bots',
-  mistInbox: 'mistInbox', qrLogin: 'qrLogin',
+  mistInbox: 'mistInbox',
 };
 
 const FOLDER_COLOR_OPTIONS = [
@@ -307,7 +306,6 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
           </div>
 
           <div className="divide-y divide-ios-separator/10 overflow-hidden rounded-[22px] border border-ios-separator/10 bg-ios-bg/70">
-            <SettingsRow icon={<QrCode size={19} />} color="bg-blue-500" title={t('qrLogin', 'Вхід через QR код')} subtitle={t('qrLoginSub', 'Відскануйте код з іншого пристрою')} onClick={() => setSection('qrLogin')} />
             <SettingsRow icon={<Mail size={19} />} color="bg-indigo-500" title={t('mistInbox', 'Пошта Mist ID')} subtitle={t('mistInboxSub', 'Системні повідомлення акаунту')} onClick={() => setSection('mistInbox')} />
             <SettingsRow icon={<UserRound size={19} />} color="bg-sky-500" title={t('account', 'Акаунт')} subtitle={t('accountSub', 'Номер, ім\'я користувача, «Про себе»')} onClick={() => setSection('account')} />
             <SettingsRow icon={<Palette size={19} />} color="bg-pink-500" title={t('appearance', 'Кастомізація профілю')} subtitle={t('appearanceSub', 'Рамки, колір імені, значки — безкоштовно')} onClick={() => setSection('appearance')} />
@@ -507,7 +505,6 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
           {section === 'encryption' && <E2eeSettings />}
           {section === 'notifications' && <NotificationSettings />}
           {section === 'mistInbox' && <MistIdInbox />}
-          {section === 'qrLogin' && <QrLoginScanner />}
 
           {section === 'data' && (
             <div className="space-y-4">

@@ -26,7 +26,7 @@ export function FeedSidebar({ filter, onFilter, onCompose, onChat, chatOpen }: {
 
   return (
     <aside className="ig-sidebar" aria-label="Головна навігація стрічки">
-      <div className="ig-sidebar-brand"><Logo size={34} /><span className="text-base font-bold tracking-tight">Vidist</span></div>
+      <div className="ig-sidebar-brand"><Logo size={34} /></div>
 
       <button type="button" className="primary-btn ig-sidebar-compose" onClick={onCompose}><Plus size={18} /> Новий пост</button>
 
